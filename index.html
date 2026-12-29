@@ -1161,7 +1161,7 @@ async function foto(c,b){if(!b)return;$('#fm').textContent='Foto wordt opgeslage
  try{const i=new Image();await new Promise((g,f)=>{i.onload=g;i.onerror=()=>f(new Error('beeld'));i.src=u});const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),v=document.createElement('canvas');v.width=Math.round(i.naturalWidth*k);v.height=Math.round(i.naturalHeight*k);v.getContext('2d').drawImage(i,0,0,v.width,v.height);
   const d=v.toDataURL('image/jpeg',.8);await fdb('w',c.id,d);F[c.id]=d;const y=scrollY;weg();scrollTo(0,y);$('#fm').textContent='Foto opgeslagen bij '+c.n+'.'}
  catch(e){$('#fm').textContent=e.message==='beeld'?'Dit bestand is geen leesbare foto. Kies een andere.':'De foto is niet opgeslagen. Maak ruimte vrij op je telefoon en probeer opnieuw.'}finally{URL.revokeObjectURL(u)}}
-const mail=()=>mem.get('mail')||'brianederveen@tnd-re.nl';
+const mail=()=>mem.get('mail')||'pippvandenbrink@tnd-re.nl';
 function laad(b){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=b.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 function stuur(c){const m=$('#mm'),a=$('#me').value.trim()||mail();if(!F[c.id]){m.textContent='Voeg eerst een foto toe, die hoort in de PDF.';return}
  let b;try{b=maak(c)}catch(e){console.error(e);m.textContent='De PDF is niet gemaakt. Ververs de pagina en probeer opnieuw.';return}
